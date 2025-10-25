@@ -1,0 +1,16 @@
+﻿# Python artifacts
+venv/
+__pycache__/
+*.pyc
+*.pkl
+*.pth
+
+# Data
+data/raw/
+data/processed/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VSCode
+.vscode/
