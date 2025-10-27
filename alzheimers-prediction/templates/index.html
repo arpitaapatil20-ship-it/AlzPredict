@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alzheimer's Disease Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>🧠 Alzheimer's Disease Prediction System</h1>
+            <p class="subtitle">AI-Powered Early Detection & Risk Assessment</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Side: Input Form -->
+            <div class="card form-card">
+                <h2>Patient Information</h2>
+                <form id="predictionForm">
+                    <!-- Row 1: Age and Gender -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age (60-96 years)</label>
+                            <input type="number" id="age" name="age" 
+                                   min="60" max="96" value="75" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="M">Male</option>
+                                <option value="F">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Education and SES -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="education">Years of Education</label>
+                            <input type="number" id="education" name="education" 
+                                   min="6" max="23" value="16" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ses">Socioeconomic Status (1-5)</label>
+                            <input type="number" id="ses" name="ses" 
+                                   min="1" max="5" value="3" required>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: MMSE and CDR -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mmse">MMSE Score (0-30)</label>
+                            <input type="number" id="mmse" name="mmse" 
+                                   min="0" max="30" step="1" value="24" required>
+                            <small>Mini-Mental State Examination</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cdr">CDR Score</label>
+                            <select id="cdr" name="cdr" required>
+                                <option value="0">0 - No Dementia</option>
+                                <option value="0.5" selected>0.5 - Very Mild</option>
+                                <option value="1">1 - Mild Dementia</option>
+                                <option value="2">2 - Moderate Dementia</option>
+                            </select>
+                            <small>Clinical Dementia Rating</small>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: eTIV and nWBV -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="etiv">eTIV (1000-2000)</label>
+                            <input type="number" id="etiv" name="etiv" 
+                                   min="1000" max="2000" step="1" value="1500" required>
+                            <small>Estimated Total Intracranial Volume</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nwbv">nWBV (0.6-0.9)</label>
+                            <input type="number" id="nwbv" name="nwbv" 
+                                   min="0.6" max="0.9" step="0.01" value="0.72" required>
+                            <small>Normalized Whole Brain Volume</small>
+                        </div>
+                    </div>
+
+                    <!-- Row 5: ASF -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="asf">ASF (0.8-1.6)</label>
+                            <input type="number" id="asf" name="asf" 
+                                   min="0.8" max="1.6" step="0.01" value="1.2" required>
+                            <small>Atlas Scaling Factor</small>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-predict">Predict Risk</button>
+                </form>
+            </div>
+
+            <!-- Right Side: Results Display -->
+            <div class="card results-card" id="resultsCard" style="display: none;">
+                <h2>Prediction Results</h2>
+                
+                <!-- Risk Badge -->
+                <div class="risk-indicator" id="riskIndicator">
+                    <div class="risk-badge" id="riskBadge">
+                        <span id="riskLevel">Loading...</span>
+                    </div>
+                </div>
+
+                <!-- Probability Bars -->
+                <div class="probability-bars">
+                    <div class="prob-item">
+                        <label>No Dementia Probability</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill no-dementia" id="noDementiaBar"></div>
+                        </div>
+                        <span class="prob-value" id="noDementiaProb">0%</span>
+                    </div>
+
+                    <div class="prob-item">
+                        <label>Dementia Probability</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill dementia" id="dementiaBar"></div>
+                        </div>
+                        <span class="prob-value" id="dementiaProb">0%</span>
+                    </div>
+                </div>
+
+                <!-- Prediction Label -->
+                <div class="prediction-label" id="predictionLabel"></div>
+
+                <!-- Warning Message -->
+                <div class="info-box">
+                    <strong>⚕️ Important Note:</strong>
+                    <p>This prediction is for informational purposes only and should not replace professional medical diagnosis. Please consult with healthcare professionals for accurate assessment.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Powered by Machine Learning | Random Forest Classifier</p>
+            <p>Dataset: OASIS (Open Access Series of Imaging Studies)</p>
+        </footer>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
